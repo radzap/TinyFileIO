@@ -47,11 +47,11 @@ The database connection string can be overridden with the `ConnectionStrings__De
 
 ## Development
 
-The solution targets **.NET 10** and is built with:
+The solution targets **.NET 11** and is built with:
 
-- **ASP.NET Core 10** — web framework and middleware pipeline
+- **ASP.NET Core 11** — web framework and middleware pipeline
 - **Blazor Server** — interactive web management UI with server-side rendering
-- **Entity Framework Core 10** with **SQLite** — metadata persistence and migrations
+- **Entity Framework Core 11** with **SQLite** — metadata persistence and migrations
 - **xUnit** — unit test framework
 
 ### Build
