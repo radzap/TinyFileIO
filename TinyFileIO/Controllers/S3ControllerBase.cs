@@ -32,7 +32,7 @@ public abstract class S3ControllerBase : ControllerBase
         return new ContentResult
         {
             Content = xml,
-            ContentType = "application/xml",
+            ContentType = "application/xml; charset=utf-8",
             StatusCode = statusCode
         };
     }

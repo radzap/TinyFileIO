@@ -29,10 +29,13 @@ public sealed class S3XmlSerializerTests
     }
 
     [Fact]
-    public void Serialize_EmitsXmlDeclaration()
+    public void Serialize_EmitsXmlDeclarationWithoutUtf8Preamble()
     {
         var xml = _sut.Serialize(new TestObject { Value = "x" });
+        var bytes = Encoding.UTF8.GetBytes(xml);
+
         Assert.StartsWith("<?xml", xml);
+        Assert.False(bytes.AsSpan().StartsWith(new byte[] { 0xEF, 0xBB, 0xBF }));
     }
 
     [Fact]

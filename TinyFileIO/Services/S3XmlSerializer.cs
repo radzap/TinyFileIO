@@ -15,9 +15,11 @@ public interface IS3XmlSerializer
 
 public sealed class S3XmlSerializer : IS3XmlSerializer
 {
+    private static readonly Encoding Utf8WithoutBom = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
+
     private static readonly XmlWriterSettings WriterSettings = new()
     {
-        Encoding = Encoding.UTF8,
+        Encoding = Utf8WithoutBom,
         Indent = false,
         OmitXmlDeclaration = false
     };
@@ -31,7 +33,7 @@ public sealed class S3XmlSerializer : IS3XmlSerializer
         using var ms = new MemoryStream();
         using var writer = XmlWriter.Create(ms, WriterSettings);
         serializer.Serialize(writer, obj, EmptyNamespaces);
-        return Encoding.UTF8.GetString(ms.ToArray());
+        return Utf8WithoutBom.GetString(ms.ToArray());
     }
 
     public T? Deserialize<T>(Stream stream)

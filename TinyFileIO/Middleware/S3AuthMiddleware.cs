@@ -531,9 +531,9 @@ public sealed class S3AuthMiddleware
     private static async Task WriteError(HttpContext ctx, string code, string message, int status)
     {
         ctx.Response.StatusCode = status;
-        ctx.Response.ContentType = "application/xml";
+        ctx.Response.ContentType = "application/xml; charset=utf-8";
         await ctx.Response.WriteAsync(
-            $"<?xml version=\"1.0\" encoding=\"UTF-8\"?>" +
+            $"<?xml version=\"1.0\" encoding=\"utf-8\"?>" +
             $"<Error><Code>{code}</Code><Message>{message}</Message>" +
             $"<RequestId>{ctx.Items["x-amz-request-id"]}</RequestId>" +
             $"<HostId>{ctx.Items["x-amz-id-2"]}</HostId></Error>");
